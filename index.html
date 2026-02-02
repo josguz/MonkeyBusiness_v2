@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monkey Business | Robots Animatrónicos con Generative AI | Global</title>
+    <meta name="description"
+        content="Líderes en robótica social y animatrónicos intelingentes. Experiencias inmersivas con IA conversacional para museos, parques temáticos y retail a nivel mundial.">
+    <meta name="keywords"
+        content="animatronics with AI, conversational robots, robots humanoides, museo interactivo, immersive experiences, global robotics, artificial intelligence">
+    <meta name="author" content="Monkey Business">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#050510">
+
+    <!-- Open Graph (Facebook, LinkedIn) -->
+    <meta property="og:title" content="Monkey Business - Robots Animatrónicos con IA">
+    <meta property="og:description"
+        content="Experiencias animatrónicas del futuro. Robots con IA conversacional para museos, retail y eventos.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://monkeybusiness.com">
+    <meta property="og:image" content="Imagenes/hero_animatronic.png">
+    <meta property="og:locale" content="es_MX">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Monkey Business - Robots Animatrónicos con IA">
+    <meta name="twitter:description" content="Experiencias animatrónicas del futuro con IA conversacional real.">
+    <meta name="twitter:image" content="Imagenes/hero_animatronic.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Schema.org Markup (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Monkey Business",
+      "description": "Robots animatrónicos humanoides con IA conversacional",
+      "url": "https://monkeybusiness.com",
+      "logo": "logo.svg",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+52-55-0000-0000",
+        "contactType": "Sales",
+        "email": "contacto@monkeybusiness.com"
+      }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Scroll Progress -->
+    <div style="position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--primary),var(--secondary)); width:0%; z-index:2001;"
+        id="progress-bar"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <img src="logo.svg" alt="Monkey Business Logo">
+                MONKEY BUSINESS
+            </a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <div class="header-socials">
+                        <!-- Instagram -->
+                        <a href="#" class="header-social-link" title="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <!-- TikTok -->
+                        <a href="#" class="header-social-link" title="TikTok">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                            </svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="#" class="header-social-link" title="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        </a>
+                    </div>
+
+                    <li><a href="cotizacion.html" class="btn btn-primary" data-i18n="nav_quote">Cotizar</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio">
+        <div class="orb-1"></div>
+        <div class="orb-2"></div>
+
+        <!-- Digital Monkey Canvas Integration -->
+        <canvas id="monkey-canvas"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;"></canvas>
+
+        <div class="container hero-grid">
+            <div class="hero-content" style="z-index: 10;">
+
+                <h1><span data-i18n="hero_h1_1">Robots que conectan con</span> <span class="gradient-text"
+                        data-i18n="hero_h1_2">Emociones Reales</span></h1>
+                <p style="font-size: 1.2rem;" data-i18n="hero_p">Transformamos espacios físicos en experiencias
+                    inolvidables. Creamos
+                    personajes animatrónicos que ven, escuchan y conversan contigo gracias a la Inteligencia Artificial.
+                </p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content:center;">
+                    <a href="cotizacion.html" class="btn btn-primary" data-i18n="hero_btn_primary">Empezar Proyecto</a>
+                    <a href="#arquitectura" class="btn btn-secondary" data-i18n="hero_btn_secondary">Ver Cómo
+                        Funciona</a>
+                </div>
+
+                <div style="margin-top: 2rem; display: flex; gap: 2rem; opacity: 0.8; font-size: 0.9rem;">
+                    <div>
+                        <strong style="color: var(--secondary); display: block; font-size: 1.5rem;">+300%</strong>
+                        <span data-i18n="hero_stat_1">Interacción vs. Museos Tradicionales</span>
+                    </div>
+                    <div>
+                        <strong style="color: var(--success-color); display: block; font-size: 1.5rem;">100%</strong>
+                        <span data-i18n="hero_stat_2">Personalizable a tu Marca</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="hero-visual">
+                <div class="ai-sphere"></div>
+                <div class="orbit-ring ring-1">
+                    <div class="dot"></div>
+                </div>
+                <div class="orbit-ring ring-2">
+                    <div class="dot"></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse-icon">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- Arquitectura Modular (Replaces Tecnologia) -->
+    <section id="arquitectura">
+        <div class="container">
+            <div class="section-header">
+                <h2><span data-i18n="tech_h2_1">Nuestra</span> <span class="gradient-text"
+                        data-i18n="tech_h2_2">Tecnología</span></h2>
+                <p data-i18n="tech_p">Diseñamos robots inteligentes que son fáciles de operar y actualizar, funcionando
+                    como un sistema
+                    unificado.</p>
+            </div>
+            <div class="bento-grid">
+                <!-- Vision Module -->
+                <div class="glass-card bento-card area-vision">
+                    <span class="module-tag" data-i18n="card_vision_tag">Visión</span>
+                    <div>
+                        <div class="card-icon">👁️</div>
+                        <h3 data-i18n="card_vision_title">Te Ve y Te Entiende</h3>
+                        <p data-i18n="card_vision_desc">Nuestros robots detectan quién está frente a ellos, reconocen
+                            emociones y hacen contacto
+                            visual, creando una conexión real y empática.</p>
+                    </div>
+                </div>
+
+                <!-- Audio Module -->
+                <div class="glass-card bento-card area-audio">
+                    <span class="module-tag" data-i18n="card_audio_tag">Voz</span>
+                    <div>
+                        <div class="card-icon">🔊</div>
+                        <h3 data-i18n="card_audio_title">Habla Naturalmente</h3>
+                        <p data-i18n="card_audio_desc">Voces indistinguibles de la realidad. Hablan cualquier idioma con
+                            entonación perfecta, sin
+                            sonar robóticos.</p>
+                    </div>
+                </div>
+
+                <!-- Language Core -->
+                <div class="glass-card bento-card area-core">
+                    <span class="module-tag" data-i18n="card_core_tag">Cerebro IA</span>
+                    <div style="position: relative; z-index: 2;">
+                        <div class="card-icon">🧠</div>
+                        <h3 data-i18n="card_core_title">Conversación Infinita</h3>
+                        <p data-i18n="card_core_desc">Olvídate de las frases repetidas. Gracias a la Inteligencia
+                            Artificial Generativa, nuestros
+                            personajes pueden sostener conversaciones únicas, recordar contextos y contar historias
+                            fascinantes sin guiones rígidos.</p>
+                    </div>
+                    <div class="pulse-glow"></div>
+                </div>
+
+                <!-- Motor Control -->
+                <div class="glass-card bento-card area-motor">
+                    <span class="module-tag" data-i18n="card_motor_tag">Movimiento</span>
+                    <div>
+                        <div class="card-icon">⚙️</div>
+                        <h3 data-i18n="card_motor_title">Gestos Expresivos</h3>
+                        <p data-i18n="card_motor_desc">Movimiento fluido y humano. Sincronización perfecta de labios y
+                            expresiones faciales que
+                            eliminan la sensación de "artificialidad".</p>
+                    </div>
+                </div>
+
+                <!-- Evolution (Replaces Analytics) -->
+                <div class="glass-card bento-card area-evolution">
+                    <span class="module-tag" data-i18n="card_evo_tag">Futuro</span>
+                    <div>
+                        <div class="card-icon">🧬</div>
+                        <h3 data-i18n="card_evo_title">Evolución Constante</h3>
+                        <p data-i18n="card_evo_desc">Tu robot nunca envejece. Recibe actualizaciones remotas de IA para
+                            aprender nuevos temas,
+                            mejorar su empatía y volverse más inteligente cada día.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industrias (Node Diagram) -->
+    <section id="industrias">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sectores Que <span class="gradient-text">Transformamos</span></h2>
+            </div>
+
+            <div class="node-container">
+                <!-- Left Nodes -->
+                <div class="nodes-side nodes-left">
+                    <div class="industry-node">
+                        <div class="industry-icon">🏛️</div>
+                        <div>
+                            <h4>Museos</h4>
+                            <small class="text-muted">Guías históricos vivos</small>
+                        </div>
+                        <div class="connection-line"></div>
+                    </div>
+                    <div class="industry-node">
+                        <div class="industry-icon">🏪</div>
+                        <div>
+                            <h4>Retail</h4>
+                            <small class="text-muted">Embajadores de marca</small>
+                        </div>
+                        <div class="connection-line" style="transform: rotate(15deg); width: 110px;"></div>
+                    </div>
+                    <div class="industry-node">
+                        <div class="industry-icon">🎓</div>
+                        <div>
+                            <h4>Educación</h4>
+                            <small class="text-muted">Tutores interactivos</small>
+                        </div>
+                        <div class="connection-line" style="transform: rotate(30deg); width: 120px; top: -10px;"></div>
+                    </div>
+                </div>
+
+                <!-- Central Node -->
+                <div class="central-node central-node-glow">
+                    <div style="font-size: 4rem; z-index: 2; filter: drop-shadow(0 0 10px rgba(82,0,255,0.5));">🤖</div>
+                    <!-- Inner Ring -->
+                    <div
+                        style="position: absolute; inset: 5px; border: 2px solid rgba(82,0,255,0.5); border-radius: 50%;">
+                    </div>
+                    <!-- Rotating Rings -->
+                    <div class="c-ring c-ring-1"></div>
+                    <div class="c-ring c-ring-2"></div>
+                </div>
+
+                <!-- Right Nodes -->
+                <div class="nodes-side nodes-right">
+                    <div class="industry-node">
+                        <div class="industry-icon">✈️</div>
+                        <div>
+                            <h4>Turismo</h4>
+                            <small class="text-muted">Guías multiidioma</small>
+                        </div>
+                        <div class="connection-line"></div>
+                    </div>
+                    <div class="industry-node">
+                        <div class="industry-icon">🎪</div>
+                        <div>
+                            <h4>Eventos</h4>
+                            <small class="text-muted">Shows inolvidables</small>
+                        </div>
+                        <div class="connection-line" style="transform: rotate(-15deg); width: 110px;"></div>
+                    </div>
+                    <div class="industry-node">
+                        <div class="industry-icon">🏢</div>
+                        <div>
+                            <h4>Corporativo</h4>
+                            <small class="text-muted">Recepción inteligente</small>
+                        </div>
+                        <div class="connection-line" style="transform: rotate(-30deg); width: 120px; top: -10px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitive Advantage -->
+    <section id="ventajas">
+        <div class="container">
+            <div class="section-header">
+                <h2>¿Por qué elegir <span class="gradient-text">Monkey Business?</span></h2>
+                <p>Innovación mundial hecha accesible para tu negocio.</p>
+            </div>
+
+            <div class="advantage-grid">
+                <div class="glass-card advantage-card">
+                    <h3>Precio Justo y Accesible</h3>
+                    <div class="big-stat">Ahorra</div>
+                    <p class="stat-desc">Alta Calidad sin Sobreprecio</p>
+                    <p class="small-text">Obtén tecnología de nivel mundial a una fracción del costo de marcas
+                        extranjeras. Sin intermediarios ni aranceles sorpresa.</p>
+                </div>
+
+                <div class="glass-card advantage-card">
+                    <h3>Fácil de Mantener</h3>
+                    <div class="big-stat">Simple</div>
+                    <p class="stat-desc">Soporte Remoto Global</p>
+                    <p class="small-text">Diseñado para funcionar siempre. Si algo falla, nuestros módulos son fáciles
+                        de cambiar y nuestro equipo te ayuda remotamente 24/7.</p>
+                </div>
+
+                <div class="glass-card advantage-card">
+                    <h3>Para Todo el Mundo</h3>
+                    <div class="big-stat">Global</div>
+                    <p class="stat-desc">Sin Barreras de Idioma</p>
+                    <p class="small-text">Nuestros robots hablan tu idioma y entienden tu cultura. Ideales para museos y
+                        tiendas en cualquier país.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="casos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ejemplos de <span class="gradient-text">Atracciones</span></h2>
+            </div>
+            <div class="slider-wrapper">
+                <div class="slider-track" id="slider-track">
+                    <!-- Slides inserted via JS -->
+                </div>
+                <div class="slide-nav">
+                    <div class="nav-arrow" onclick="moveSlide(-1)">←</div>
+                    <div class="nav-arrow" onclick="moveSlide(1)">→</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+        <div class="container">
+            <div class="section-header">
+                <h2><span class="gradient-text">Contáctanos</span></h2>
+                <p>¿Tienes alguna duda o comentario? Envíanos un mensaje y te responderemos a la brevedad.</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="glass-card">
+                        <h3>Información Directa</h3>
+                        <br>
+                        <p><strong>Email:</strong><br><a href="mailto:contacto@monkeybusiness.com"
+                                style="color:white;">contacto@monkeybusiness.com</a></p>
+                        <p><strong>Teléfono:</strong><br><a href="tel:+5255000000" style="color:white;">+52 (55)
+                                000-0000</a></p>
+                        <p><strong>Sede:</strong><br>Tonalá, Jalisco, México</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form id="quote-form-main" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Nombre Completo *</label>
+                            <input type="text" class="form-input" id="name" required minlength="2"
+                                placeholder="Ej. Juan Pérez">
+                            <div class="error-message">Por favor ingresa tu nombre (mínimo 2 caracteres).</div>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Email *</label>
+                                <input type="email" class="form-input" id="email" required
+                                    placeholder="Ej. juan@empresa.com">
+                                <div class="error-message">Ingresa un email válido.</div>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Teléfono *</label>
+                                <input type="tel" class="form-input" id="phone" required pattern="[0-9]{10,}"
+                                    placeholder="Ej. 55 1234 5678">
+                                <div class="error-message">Ingresa un número válido (mín 10 dígitos).</div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label class="form-label">Mensaje</label>
+                            <textarea class="form-textarea" rows="4" placeholder="Escribe tu mensaje aquí..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                                <input type="checkbox" required> Acepto la política de privacidad
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <a href="#" class="logo" style="justify-content: center; margin-bottom: 1rem;">MONKEY BUSINESS</a>
+            <div class="social-links">
+                <a href="#" class="social-link">IG</a>
+                <a href="#" class="social-link">TK</a>
+                <a href="#" class="social-link">LN</a>
+            </div>
+            <p style="font-size: 0.85rem; margin-bottom: 1rem;">2026 Monkey Business.</p>
+            <div style="font-size: 0.8rem; display: flex; gap: 1.5rem; justify-content: center;">
+                <a href="privacidad.html" style="color: var(--text-muted); text-decoration: none;">Aviso de
+                    Privacidad</a>
+                <a href="terminos.html" style="color: var(--text-muted); text-decoration: none;">Términos y
+                    Condiciones</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <div id="back-top" onclick="window.scrollTo(0,0)">↑</div>
+
+    <!-- Modal Cotización Logic handled in script.js -->
+    <div class="modal" id="quote-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <h2 style="font-size: 1.8rem;">Empecemos tu Proyecto</h2>
+            <p>Déjanos tus datos y te contactaremos en breve.</p>
+            <div id="modal-form-container"></div>
+        </div>
+    </div>
+
+
+    <script src="script.js?v=fix3"></script>
+</body>
+
+</html>

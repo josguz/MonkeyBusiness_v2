@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Cotización | Monkey Business</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Specific page overrides to match grid layout */
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+            gap: 4rem;
+            margin: 4rem auto;
+            max-width: 1100px;
+        }
+
+        @media (max-width: 900px) {
+            .page-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                order: -1;
+            }
+        }
+
+        .section-label {
+            display: block;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.8rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.02);
+            font-size: 0.9rem;
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--secondary);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .checkbox-item input {
+            width: auto;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <img src="logo.svg" alt="Monkey Business Logo">
+                MONKEY BUSINESS
+            </a>
+            <div style="display:flex; gap:1rem; align-items:center;">
+                <div class="header-socials" style="border:none;">
+                    <!-- Instagram -->
+                    <a href="#" class="header-social-link" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <!-- TikTok -->
+                    <a href="#" class="header-social-link" title="TikTok">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                        </svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="#" class="header-social-link" title="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                            </path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                </div>
+
+                <a href="index.html" class="btn btn-secondary" style="border:none; padding: 0.5rem 0;"
+                    data-i18n="back_home">← Volver al
+                    Inicio</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-grid" style="padding-top: var(--header-height);">
+
+            <!-- Left: Form -->
+            <main>
+                <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+                    <h1><span data-i18n="quote_h1_1">Solicita Tu</span> <span class="gradient-text"
+                            data-i18n="quote_h1_2">Cotización</span></h1>
+                    <p data-i18n="quote_p">Cuéntanos sobre tu visión y te ayudaremos a construirla.</p>
+                </div>
+
+                <div class="glass-card">
+                    <form id="full-quote-form" onsubmit="handleFormSubmit(event)">
+
+                        <!-- Section 1 -->
+                        <span class="section-label" data-i18n="sec_1_label">01. Tus Datos</span>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label data-i18n="lbl_name">Nombre Completo *</label>
+                                <input type="text" name="name" required placeholder="Ej. Ana García"
+                                    data-i18n-placeholder="ph_name">
+                                <div class="error-message">Requerido.</div>
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="lbl_email">Email *</label>
+                                <input type="email" name="email" required placeholder="correo@empresa.com"
+                                    data-i18n-placeholder="ph_email">
+                                <div class="error-message">Email inválido.</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="lbl_phone">Teléfono *</label>
+                            <input type="tel" name="phone" required placeholder="+52 555 000 0000"
+                                data-i18n-placeholder="ph_phone">
+                        </div>
+
+                        <!-- Section 2 -->
+                        <span class="section-label" data-i18n="sec_2_label">02. El Proyecto</span>
+                        <div class="form-group">
+                            <label data-i18n="lbl_industry">Industria</label>
+                            <select name="industry">
+                                <option data-i18n="opt_museum">Museo / Cultura</option>
+                                <option data-i18n="opt_retail">Retail</option>
+                                <option data-i18n="opt_edu">Educación</option>
+                                <option data-i18n="opt_events">Eventos</option>
+                                <option data-i18n="opt_corp">Corporativo</option>
+                                <option data-i18n="opt_other">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="lbl_character">Tipo de Personaje</label>
+                            <select name="character" id="character-select" onchange="toggleSpecifics()">
+                                <option value="historical" data-i18n="opt_hist">Personaje Histórico</option>
+                                <option value="dinosaur" data-i18n="opt_dino">Dinosaurio / Criatura</option>
+                                <option value="mascot" data-i18n="opt_mascot">Mascota de Marca</option>
+                                <option value="guide" data-i18n="opt_guide">Guía Interactivo</option>
+                                <option value="other" data-i18n="opt_other_spec">Otro (Especificar)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="specific-group">
+                            <label data-i18n="lbl_spec">Especifica nombre o raza *</label>
+                            <input type="text" id="specific-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="lbl_desc">Descripción Breve *</label>
+                            <textarea rows="4" required placeholder="Describe la experiencia..."
+                                data-i18n-placeholder="ph_desc"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="lbl_budget">Presupuesto Estimado</label>
+                            <select>
+                                <option data-i18n="opt_budget_1">Menos de $5k USD</option>
+                                <option>$5k - $15k USD</option>
+                                <option>$15k - $30k USD</option>
+                                <option>$30k - $50k USD</option>
+                                <option data-i18n="opt_budget_5">Más de $50k USD</option>
+                            </select>
+                        </div>
+
+                        <!-- Section 3 -->
+                        <span class="section-label" data-i18n="sec_3_label">03. Extras</span>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item"><input type="checkbox"> <span data-i18n="chk_ai">IA
+                                    Conversacional</span></label>
+                            <label class="checkbox-item"><input type="checkbox"> <span data-i18n="chk_face">Rec.
+                                    Facial</span></label>
+                            <label class="checkbox-item"><input type="checkbox"> <span data-i18n="chk_motion">Sensores
+                                    Movimiento</span></label>
+                            <label class="checkbox-item"><input type="checkbox"> <span data-i18n="chk_skin">Piel
+                                    Realista</span></label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 2rem;"
+                            data-i18n="btn_submit">Enviar
+                            Solicitud</button>
+                    </form>
+                </div>
+            </main>
+
+            <!-- Right: Sidebar -->
+            <aside class="sidebar">
+                <div class="glass-card" style="margin-bottom: 2rem;">
+                    <h3 data-i18n="sidebar_next_title">¿Qué sigue después?</h3>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 1rem;">
+                        <li style="margin-bottom: 1rem; color: var(--text-muted);" data-i18n="sidebar_step_1">• Revisión
+                            técnica (24-48h)</li>
+                        <li style="margin-bottom: 1rem; color: var(--text-muted);" data-i18n="sidebar_step_2">• Contacto
+                            para detalles</li>
+                        <li style="margin-bottom: 1rem; color: var(--text-muted);" data-i18n="sidebar_step_3">•
+                            Propuesta y Cotización</li>
+                        <li style="color: var(--text-muted);" data-i18n="sidebar_step_4">• Demo Virtual</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card" style="border-color: var(--primary); background: rgba(82,0,255,0.05);">
+                    <h3 style="color: var(--secondary);" data-i18n="sidebar_contact_title">Contacto Directo</h3>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;" data-i18n="sidebar_contact_desc">¿Dudas urgentes?
+                        Llámanos.</p>
+
+                    <br>
+                    <strong style="font-size: 1.1rem; color: #fff;">+52 (55) 0000-0000</strong>
+                    <br>
+                    <small style="color: var(--text-muted);">hola@monkeybusiness.com</small>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- Background Orbs -->
+    <div class="orb-1" style="top: 10%; left: -10%;"></div>
+    <div class="orb-2" style="bottom: 10%; right: -10%;"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 1rem;">MONKEY BUSINESS</a>
+            <p style="font-size: 0.85rem; margin-bottom: 1rem;">2026 Monkey Business.</p>
+            <div style="font-size: 0.8rem; display: flex; gap: 1.5rem; justify-content: center;">
+                <a href="privacidad.html" style="color: var(--text-muted); text-decoration: none;">Aviso de
+                    Privacidad</a>
+                <a href="terminos.html" style="color: var(--text-muted); text-decoration: none;">Términos y
+                    Condiciones</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Page specific logic for dynamic fields
+        function toggleSpecifics() {
+            const val = document.getElementById('character-select').value;
+            const group = document.getElementById('specific-group');
+            const input = document.getElementById('specific-input');
+
+            if (val === 'other' || val === 'historical' || val === 'dinosaur') {
+                group.classList.remove('hidden');
+                input.required = true;
+            } else {
+                group.classList.add('hidden');
+                input.required = false;
+                input.value = '';
+            }
+        }
+    </script>
+</body>
+
+</html>
